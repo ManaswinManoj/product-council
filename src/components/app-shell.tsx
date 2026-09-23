@@ -17,7 +17,7 @@ export function AppShell({ email, children }: { email: string; children: React.R
         <div className="flex min-h-16 items-center px-6 font-display text-[17px] leading-tight md:min-h-28">Product Intelligence OS</div>
         <nav className="flex flex-1 md:block" aria-label="Main navigation">
           <Link to="/" activeOptions={{ exact: true }} className="flex h-11 items-center border-l-2 border-transparent px-6 text-sm text-ink-2 transition-colors duration-150" activeProps={{ className: "border-accent text-ink" }}>Portfolio</Link>
-          <Link to="/new" className="flex h-11 items-center border-l-2 border-transparent px-6 text-sm text-ink-2 transition-colors duration-150" activeProps={{ className: "border-accent text-ink" }}>Commission a brief</Link>
+          <Link to="/new" search={{}} className="flex h-11 items-center border-l-2 border-transparent px-6 text-sm text-ink-2 transition-colors duration-150" activeProps={{ className: "border-accent text-ink" }}>Commission a brief</Link>
         </nav>
         <div className="hidden border-t border-rule px-6 py-5 md:block">
           <p className="truncate text-xs text-ink-2" title={email}>{email}</p>
