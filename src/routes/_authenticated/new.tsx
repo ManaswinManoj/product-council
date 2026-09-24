@@ -40,12 +40,13 @@ function NewBrief() {
 
   useEffect(() => {
     if (!searchId) return;
+    const draftId = searchId;
     let current = true;
     async function loadDraft() {
       setBusy(true);
       const [{ data: evaluation, error: evaluationError }, { data: files, error: filesError }] = await Promise.all([
-        supabase.from("evaluations" as never).select("feature_title,problem,target_users,hypothesis,decision_needed,prepared_for").eq("id", searchId).single(),
-        supabase.from("evidence_files" as never).select("id,category,file_name,storage_path,mime_type,source_type,text_content").eq("evaluation_id", searchId).order("created_at"),
+        supabase.from("evaluations" as never).select("feature_title,problem,target_users,hypothesis,decision_needed,prepared_for").eq("id", draftId).single(),
+        supabase.from("evidence_files" as never).select("id,category,file_name,storage_path,mime_type,source_type,text_content").eq("evaluation_id", draftId).order("created_at"),
       ]);
       if (!current) return;
       if (evaluationError) setError(evaluationError.message);
@@ -86,7 +87,7 @@ function NewBrief() {
     if (!authData.user) { setError("Your session has expired. Please sign in again."); setBusy(false); return; }
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, "-");
     const path = `${authData.user.id}/${evaluationId}/${Date.now()}-${safeName}`;
-    const { error: uploadError } = await supabase.storage.from("evidence").upload(path, file, { contentType: file.type || undefined });
+    const { error: uploadError } = await supabase.storage.from("evidence").upload(path, file, { contentType: file.type || "application/octet-stream" });
     if (uploadError) { setError(uploadError.message); setBusy(false); return; }
     const { data, error: insertError } = await supabase.from("evidence_files" as never).insert({ evaluation_id: evaluationId, category, file_name: file.name, storage_path: path, mime_type: file.type || null, source_type: "file" } as never).select("id,category,file_name,storage_path,mime_type,source_type,text_content").single();
     if (insertError) { await supabase.storage.from("evidence").remove([path]); setError(insertError.message); setBusy(false); return; }
