@@ -158,7 +158,7 @@ function latestRun(runs: AgentRun[], perspective: Perspective, model: Model) {
   return runs.filter((run) => run.perspective === perspective && run.model === model).at(-1);
 }
 
-function CouncilResult({ run }: { run?: AgentRun }) {
+function CouncilResult({ run }: { run?: AgentRun | undefined }) {
   if (!run) return <span className="font-mono text-xs text-ink-3">—</span>;
   const rawScore = run.output?.score;
   const numericScore = typeof rawScore === "string" ? Number(rawScore) : rawScore;
