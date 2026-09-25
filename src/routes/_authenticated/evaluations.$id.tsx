@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { DecisionBrief } from "@/components/decision-brief";
 import { supabase } from "@/integrations/supabase/client";
 import type { EvaluationStatus } from "@/lib/product-intelligence";
 
@@ -109,7 +110,7 @@ function EvaluationBrief() {
   if (loading) return <p className="text-sm text-ink-2">Loading brief…</p>;
   if (loadError || !evaluation) return <ErrorNote message={loadError || "This evaluation could not be found."} />;
   if (evaluation.status === "draft") return null;
-  if (evaluation.status === "ready" || evaluation.status === "decided") return <><p className="text-xs uppercase tracking-[0.08em] text-ink-2">Decision brief</p><h1 className="mt-3 font-display text-[40px] leading-none">Brief ready</h1></>;
+  if (evaluation.status === "ready" || evaluation.status === "decided") return <DecisionBrief evaluation={evaluation} onDecided={() => { void refetch(); }} />;
   if (evaluation.status === "failed") return <FailedState evaluation={evaluation} retrying={retrying} retryError={retryError} onRetry={retry} />;
 
   const currentStage = STAGE_BY_STATUS[evaluation.status] ?? 0;
