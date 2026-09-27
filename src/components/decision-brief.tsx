@@ -198,7 +198,7 @@ function CitationChip({ label: l, onOpen }: { label: string; onOpen: (l: string)
   </button>;
 }
 
-function CitationPanel({ label: l, chunk, onClose }: { label: string; chunk?: Chunk; onClose: () => void }) {
+function CitationPanel({ label: l, chunk, onClose }: { label: string; chunk?: Chunk | undefined; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
@@ -220,7 +220,7 @@ function CitationPanel({ label: l, chunk, onClose }: { label: string; chunk?: Ch
   </div>;
 }
 
-function RecordDecision({ evaluationId, briefVerdict, decision, onRecorded }: { evaluationId: string; briefVerdict?: Verdict; decision: Decision | null; onRecorded: () => void }) {
+function RecordDecision({ evaluationId, briefVerdict, decision, onRecorded }: { evaluationId: string; briefVerdict?: Verdict | undefined; decision: Decision | null; onRecorded: () => void }) {
   const [choice, setChoice] = useState<Verdict | "">("");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
